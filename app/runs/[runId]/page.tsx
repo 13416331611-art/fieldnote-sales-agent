@@ -1,0 +1,22 @@
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, Clock3, Database, Download, ExternalLink, Pause, Play, Search, ShieldCheck, Target } from "lucide-react";
+import { AppShell } from "@/components/app-shell";
+import { ActivityTimeline } from "@/components/activity-timeline";
+import { Badge } from "@/components/badge";
+import { MetricCard } from "@/components/metric-card";
+import { demoLeads, demoRun } from "@/lib/demo-data";
+
+export default async function RunPage({ params }: { params: Promise<{ runId: string }> }) {
+  await params;
+  return <AppShell title="NovaCam — Germany" eyebrow="Research run / nova-germany-001" actions={<><button className="button secondary compact"><Pause size={15} />Pause</button><a className="button secondary compact" href="/api/runs/nova-germany-001/export"><Download size={15} />Export</a></>}>
+    <div className="runHero"><div><div className="runMeta"><Badge tone="success">Research completed</Badge><Badge tone="info">Demo data</Badge><span>Balanced mode</span><span>Completed Aug 20, 2026</span></div><p>{demoRun.objective}</p><div className="criteria"><span>Must have relevant category evidence</span><span>Prefer physical retail</span><span>Exclude marketplaces</span></div></div><Link href="/runs/nova-germany-001/leads" className="button primary">Review qualified leads <ArrowRight size={16} /></Link></div>
+    <section className="metricGrid five"><MetricCard label="Candidates" value={demoRun.leadsFound} detail="Across 8 strategies" icon={Search} /><MetricCard label="Verified" value={demoRun.verifiedLeads} detail="74.6% verification rate" icon={ShieldCheck} tone="green" /><MetricCard label="Qualified" value={demoRun.qualifiedLeads} detail="Met score threshold" icon={CheckCircle2} tone="green" /><MetricCard label="High priority" value={demoRun.highPriority} detail="Deep research complete" icon={Target} tone="amber" /><MetricCard label="Run duration" value="12m 04s" detail="18 search requests" icon={Clock3} tone="purple" /></section>
+    <div className="runGrid"><section className="panel activityPanel"><div className="panelHeader"><div><h2>Agent activity</h2><p>Auditable decisions and tool observations—never private chain-of-thought</p></div><Badge tone="success">{demoRun.actions.length} actions</Badge></div><ActivityTimeline actions={demoRun.actions} /></section>
+      <div className="runSide"><section className="panel"><div className="panelHeader"><div><h2>Coverage by segment</h2><p>Research completeness after replanning</p></div></div><div className="coverageList">{demoRun.segments.map((segment) => <div key={segment.name}><div><b>{segment.name}</b><span>{segment.count} verified</span></div><div className="coverageBar"><i style={{ width: `${Math.min(100, segment.count * 6)}%` }} /></div><Badge tone={segment.coverage === "Strong" ? "success" : "warning"}>{segment.coverage}</Badge></div>)}</div></section>
+        <section className="panel"><div className="panelHeader"><div><h2>Search strategy</h2><p>Queries expanded from observed results</p></div><Link href="#queries">All queries</Link></div><div className="queryList">{demoRun.queries.slice(0, 4).map((query) => <div key={query.query}><span className="queryIcon"><Search size={14} /></span><div><b>{query.query}</b><small>{query.strategy} · +{query.newLeads} new leads</small></div></div>)}</div></section>
+        <section className="panel budgetPanel"><div className="panelHeader"><div><h2>Run observability</h2><p>Provider-reported usage only</p></div></div><dl><div><dt>LLM calls</dt><dd>— <small>Demo mode</small></dd></div><div><dt>Search requests</dt><dd>18 <small>Simulated</small></dd></div><div><dt>Estimated cost</dt><dd>— <small>Not fabricated</small></dd></div><div><dt>State persistence</dt><dd><CheckCircle2 size={14} /> Saved</dd></div></dl></section>
+      </div>
+    </div>
+    <section className="panel topLeadPanel"><div className="panelHeader"><div><h2>Top accounts</h2><p>Deep-researched and ready for sales review</p></div><Link href="/runs/nova-germany-001/leads">Open lead workspace <ExternalLink size={14} /></Link></div><div className="miniLeadGrid">{demoLeads.slice(0, 3).map((lead) => <Link href={`/runs/nova-germany-001/leads/${lead.id}`} key={lead.id}><span className="companyLogo large">{lead.company.slice(0, 2).toUpperCase()}</span><div><Badge tone="success">#{lead.rank} priority</Badge><h3>{lead.company}</h3><p>{lead.summary}</p></div><strong>{lead.score}<small>/100</small></strong><ArrowRight size={16} /></Link>)}</div></section>
+  </AppShell>;
+}

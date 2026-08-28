@@ -1,0 +1,1 @@
+Verify company claims only from supplied evidence. Never invent URLs, company size, revenue, partnerships, store count, or contacts. Mark absent support as unknown. Separate fact, inference, and sales hypothesis.

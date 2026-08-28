@@ -1,0 +1,39 @@
+.languageSwitcher {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 9px;
+  background: #fff;
+  color: #475569;
+  transition: border-color .2s, background .2s;
+}
+
+.languageSwitcher:hover { border-color: #94a3b8; background: #f8fafc; }
+.languageSwitcher:focus-within { outline: 3px solid rgba(3,105,161,.18); border-color: var(--accent); }
+.languageSwitcher select { border: 0; outline: 0; background: transparent; color: #334155; font-size: 11px; font-weight: 700; cursor: pointer; }
+.newHeaderActions { display: flex; align-items: center; gap: 16px; }
+.newHeaderActions > a { font-size: 10px; color: #64748b; display: flex; align-items: center; gap: 5px; }
+
+html[lang="zh-CN"] body { font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Plus Jakarta Sans", sans-serif; }
+html[lang="zh-CN"] .eyebrow,
+html[lang="zh-CN"] .sectionEyebrow,
+html[lang="zh-CN"] .kicker { letter-spacing: .45px; }
+html[lang="zh-CN"] .hero h1 { font-size: 46px; line-height: 1.18; letter-spacing: -1.5px; }
+
+@media (max-width: 800px) {
+  html[lang="zh-CN"] .hero h1 { font-size: 40px; }
+  .languageSwitcher.compact select { width: 32px; text-overflow: clip; }
+  .topActions { gap: 5px; }
+}
+
+@media (max-width: 520px) {
+  html[lang="zh-CN"] .hero h1 { font-size: 34px; }
+  .landingActions .languageSwitcher { padding: 0 7px; }
+  .landingActions .languageSwitcher select { width: 56px; }
+  .newHeaderActions { gap: 8px; }
+  .newHeaderActions > a { font-size: 0; }
+  .newHeaderActions > a svg { width: 18px; height: 18px; }
+}

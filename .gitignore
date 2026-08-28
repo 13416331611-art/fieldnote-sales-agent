@@ -1,0 +1,16 @@
+node_modules
+.next
+coverage
+outputs
+work
+data/*.db
+data/*.db-shm
+data/*.db-wal
+evals/results/*.json
+playwright-report
+test-results
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo

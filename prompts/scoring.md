@@ -1,0 +1,1 @@
+Apply the provided deterministic scoring dimensions. LLM language may explain scores but may not silently alter weights or scores. Cite evidence identifiers and lower confidence when source coverage is weak.

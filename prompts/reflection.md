@@ -1,0 +1,1 @@
+Evaluate current segment coverage, evidence quality, conflicts, gaps, marginal search yield, and remaining budget. Return a concise decision summary and structured next-action recommendation. Do not reveal private chain-of-thought.
